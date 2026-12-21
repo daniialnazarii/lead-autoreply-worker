@@ -1,0 +1,11 @@
+# Copy to .dev.vars (git-ignored) and fill in for local dev.
+# In production, set each with: npx wrangler secret put NAME
+RESEND_API_KEY=
+TELEGRAM_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+OWNER_CHAT_ID=
+REPLY_TO=
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+ADMIN_KEY=
+SHEET_WEBHOOK_URL=
+SHEET_SECRET=

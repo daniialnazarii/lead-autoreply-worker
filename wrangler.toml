@@ -1,0 +1,36 @@
+name = "lead-autoreply-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve on https://your-worker.workers.dev; no per-version preview URLs
+# (they'd be extra public copies of the form and webhook).
+workers_dev = true
+preview_urls = false
+
+# Static files (the quote form). Requests that don't match a file go to the Worker.
+[assets]
+directory = "./public"
+
+[vars]
+FOLLOWUP_UNIT = "days" # "minutes" for testing: day 2/5/10 -> minute 2/5/10
+IGNORE_QUIET_HOURS = "false" # "true" only for testing: send outside 09:00–18:00 UK
+BUSINESS_NAME = "Shield Pest Control"
+# Resend testing mode: onboarding@resend.dev can only send to the account owner's address.
+FROM_EMAIL = "Shield Pest Control <onboarding@resend.dev>"
+TELEGRAM_BOT_USERNAME = "your_bot_username"
+# Base URL for links in emails (cron has no request to take it from).
+# Local dev: override in .dev.vars (PUBLIC_BASE_URL=http://localhost:8787, or empty = use the request's URL).
+PUBLIC_BASE_URL = "https://your-worker.workers.dev"
+
+# D1 (SQLite). Schema lives in migrations/ — apply with `wrangler d1 migrations apply`.
+[[d1_databases]]
+binding = "DB"
+database_name = "lead-autoreply-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Hourly (UTC). Quiet hours are checked in code against Europe/London time.
+# The daily 18:00 summary reuses this trigger (free plan: 5 cron triggers per account).
+[triggers]
+crons = ["0 * * * *"]

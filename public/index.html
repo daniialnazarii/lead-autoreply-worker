@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a free quote — Shield Pest Control, North London</title>
+  <script>
+    // Site keys are public. Local dev uses Cloudflare's always-pass test key.
+    const TURNSTILE_SITE_KEY = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "1x00000000000000000000AA"
+      : "YOUR_TURNSTILE_SITE_KEY"; // widget for your site, e.g. https://your-worker.workers.dev
+    function onTurnstileLoad() {
+      turnstile.render("#turnstile", { sitekey: TURNSTILE_SITE_KEY });
+    }
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
+  <style>
+    :root { --brand: #1d5c3a; --error: #b3261e; --border: #c4c9c6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b1f1d; background: #f4f6f5; }
+    main { max-width: 34rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 .25rem; color: var(--brand); }
+    .lead { margin: 0 0 1.5rem; }
+    form { background: #fff; padding: 1.25rem; border-radius: 12px; box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: .3rem; }
+    .optional { font-weight: 400; color: #5b625e; }
+    input, select, textarea { width: 100%; padding: .7rem; font: inherit; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+    textarea { min-height: 6rem; resize: vertical; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+    [aria-invalid="true"] { border-color: var(--error); }
+    .error { color: var(--error); font-size: .9rem; margin-top: .25rem; }
+    .error:empty { display: none; }
+    .consent { display: flex; gap: .6rem; align-items: flex-start; }
+    .consent input { width: auto; margin-top: .3rem; }
+    .consent label { font-weight: 400; margin: 0; }
+    .privacy { font-size: .85rem; color: #5b625e; }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    button { width: 100%; padding: .85rem; font: inherit; font-weight: 700; color: #fff; background: var(--brand); border: 0; border-radius: 8px; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .form-error { background: #fdecea; color: var(--error); padding: .75rem; border-radius: 8px; margin-bottom: 1rem; }
+    .form-error:empty { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Shield Pest Control</h1>
+  <p class="lead">North London. Tell us about the problem and we'll get back to you within 1 working day. Urgent? Call <a href="tel:+442000000000">020 0000 0000</a>.</p>
+
+  <form id="quote-form" novalidate>
+    <div class="form-error" id="form-error" role="alert"></div>
+
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" maxlength="80" required>
+      <div class="error" id="name-error"></div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <div class="error" id="email-error"></div>
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone <span class="optional">(optional)</span></label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07700 900123">
+      <div class="error" id="phone-error"></div>
+    </div>
+
+    <div class="field">
+      <label for="postcode">Postcode</label>
+      <input id="postcode" name="postcode" autocomplete="postal-code" placeholder="N1 9GU" required>
+      <div class="error" id="postcode-error"></div>
+    </div>
+
+    <div class="field">
+      <label for="pest">What's the problem?</label>
+      <select id="pest" name="pest" required>
+        <option value="">Choose one…</option>
+        <option value="rats_mice">Rats or mice</option>
+        <option value="wasps">Wasps</option>
+        <option value="bed_bugs">Bed bugs</option>
+        <option value="cockroaches">Cockroaches</option>
+        <option value="other">Something else</option>
+      </select>
+      <div class="error" id="pest-error"></div>
+    </div>
+
+    <div class="field">
+      <label for="message">Anything else? <span class="optional">(optional)</span></label>
+      <textarea id="message" name="message" maxlength="1000"></textarea>
+      <div class="error" id="message-error"></div>
+    </div>
+
+    <!-- Honeypot: hidden from people, bots tend to fill it in. -->
+    <div class="hp" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <div class="consent">
+        <input id="consent" name="consent" type="checkbox" required>
+        <label for="consent">I agree to Shield Pest Control contacting me by email or phone about this quote.</label>
+      </div>
+      <div class="error" id="consent-error"></div>
+    </div>
+
+    <p class="privacy">We only use your details to reply to this enquiry and send up to three short follow-ups about it. Every email has an unsubscribe link. We never share your details.</p>
+
+    <div class="field">
+      <div id="turnstile"></div>
+      <div class="error" id="turnstile-error"></div>
+    </div>
+
+    <button type="submit" id="submit">Get my free quote</button>
+  </form>
+</main>
+
+<script>
+  const form = document.getElementById("quote-form");
+  const submitBtn = document.getElementById("submit");
+  const formError = document.getElementById("form-error");
+  const FIELDS = ["name", "email", "phone", "postcode", "pest", "message", "consent", "turnstile"];
+  const FRIENDLY = "Sorry, something went wrong sending your request. Please try again, or call us on 020 0000 0000.";
+
+  function clearErrors() {
+    formError.textContent = "";
+    for (const f of FIELDS) {
+      document.getElementById(f + "-error").textContent = "";
+      const input = form.elements[f];
+      if (input) input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function showErrors(errors) {
+    if (errors.form) formError.textContent = errors.form;
+    for (const [field, msg] of Object.entries(errors)) {
+      const el = document.getElementById(field + "-error");
+      if (el) el.textContent = msg;
+      const input = form.elements[field];
+      if (input) input.setAttribute("aria-invalid", "true");
+    }
+    const first = FIELDS.find((f) => errors[f] && form.elements[f]);
+    if (first) form.elements[first].focus();
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearErrors();
+    submitBtn.disabled = true;
+
+    const payload = {
+      name: form.elements.name.value,
+      email: form.elements.email.value,
+      phone: form.elements.phone.value,
+      postcode: form.elements.postcode.value,
+      pest: form.elements.pest.value,
+      message: form.elements.message.value,
+      consent: form.elements.consent.checked,
+      website: form.elements.website.value,
+      turnstileToken: form.elements["cf-turnstile-response"]?.value ?? "",
+      source: location.pathname + location.search, // keeps UTM tags, e.g. /?utm_source=google
+    };
+
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      let data = null;
+      try { data = await res.json(); } catch { /* non-JSON reply */ }
+
+      if (res.ok && data?.ok) {
+        window.location.href = "/thanks";
+        return;
+      }
+      if (res.status === 400 && data?.errors) {
+        showErrors(data.errors);
+      } else {
+        formError.textContent = FRIENDLY;
+      }
+    } catch {
+      formError.textContent = FRIENDLY; // offline / network error
+    }
+
+    // Tokens are single-use: get a fresh one for the next attempt.
+    if (window.turnstile) window.turnstile.reset();
+    submitBtn.disabled = false;
+  });
+</script>
+</body>
+</html>
