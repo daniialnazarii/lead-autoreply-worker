@@ -156,4 +156,4 @@ To see the whole follow-up sequence in about 10 minutes, set `FOLLOWUP_UNIT=minu
 - [x] Google Sheet mirror, error alerts and daily summary
 - [ ] Optional: stop follow-ups when the customer replies, personalised first lines, weekly conversion report
 - [ ] Planned: an AI voice receptionist add-on
-- [ ] Demo video and screenshots, once the voice receptionist works
+- [ ] Screenshots to follow
